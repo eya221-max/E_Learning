@@ -22,7 +22,7 @@ export class UserService {
     return await this.userRepository.find({where:{id}});
   }
 
-  async update(id: number, updateUserDto: UpdateUserDto) {
+  async update(id: number, updateUserDto: UpdateUserDto ) {
     const updateuser = await this.userRepository.preload({id,...updateUserDto})
     if(!updateuser)
     throw new NotFoundException ("user NotFound");

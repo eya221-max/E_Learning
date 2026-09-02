@@ -14,6 +14,6 @@ export class User {
   adresse: string;
   @Column()
   numberphone: string;
-  @Column()
+  @Column({nullable:true})
   photo: string;
 }

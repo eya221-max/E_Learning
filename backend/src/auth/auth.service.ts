@@ -21,8 +21,8 @@ export class AuthService {
   }
     async generateToken(userid , email){
     const [accesstoken , refrechtoken ] = await Promise.all([
-      this.Jwtservice.signAsync({sub:userid , email },{secret:this.configservice.get<string>("accesskey"),expiresIn:"2h"}),
-      this.Jwtservice.signAsync({sub:userid , email },{secret:this.configservice.get<string>("refreshkey"),expiresIn:"24w"})
+      this.Jwtservice.signAsync({sub:userid , email },{secret:this.configservice.getOrThrow<string>("accesskey"),expiresIn:"2h"}),
+      this.Jwtservice.signAsync({sub:userid , email },{secret:this.configservice.getOrThrow<string>("refreshkey"),expiresIn:"24w"})
     ])
      return {accesstoken,refrechtoken}
 
@@ -33,12 +33,16 @@ export class AuthService {
    if(!findEmail){
     throw new BadRequestException("email not found");
    }
-   const passwordmatch = argon2.verify(createauthDto.password,findEmail.password);
+   const passwordmatch =  argon2.verify(findEmail.password,createauthDto.password);
     if(!passwordmatch){
       throw new BadRequestException("password doesn't match");
     }
     const tokens= await this.generateToken(findEmail.id,findEmail.email)
     return {findEmail,tokens}
+  }
+  async logout(userId:number){
+       await this.userservice.update(userId,{refreshtoken:null})
+       return "logout successfully"
   }
   
 }
