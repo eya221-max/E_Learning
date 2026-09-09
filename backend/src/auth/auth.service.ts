@@ -20,11 +20,11 @@ export class AuthService {
     return await this.userservice.create(createUserDto);
   }
     async generateToken(userid , email){
-    const [accesstoken , refrechtoken ] = await Promise.all([
+    const [accesstoken , refreshtoken ] = await Promise.all([
       this.Jwtservice.signAsync({sub:userid , email },{secret:this.configservice.getOrThrow<string>("accesskey"),expiresIn:"2h"}),
       this.Jwtservice.signAsync({sub:userid , email },{secret:this.configservice.getOrThrow<string>("refreshkey"),expiresIn:"24w"})
     ])
-     return {accesstoken,refrechtoken}
+     return {accesstoken,refreshtoken}
 
     }
 

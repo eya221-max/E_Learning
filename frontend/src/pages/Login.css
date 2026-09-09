@@ -1,0 +1,101 @@
+.login-page {
+  min-height: 100vh;
+  background: #f7f5f0;
+  color: #17252b;
+}
+
+.login-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.86fr);
+  min-height: calc(100vh - 82px);
+}
+
+.login-intro {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 620px;
+  overflow: hidden;
+  padding: 72px clamp(32px, 8vw, 120px);
+  background: #17252b;
+  isolation: isolate;
+}
+
+.login-intro::before,
+.login-intro::after {
+  position: absolute;
+  z-index: -1;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 50%;
+  content: '';
+}
+
+.login-intro::before { width: 520px; height: 520px; right: -190px; top: -150px; }
+.login-intro::after { width: 300px; height: 300px; right: 13%; bottom: -180px; }
+
+.login-intro__content { max-width: 520px; }
+
+.login-kicker,
+.login-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #f3a083;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+
+.login-intro h1 {
+  max-width: 500px;
+  margin: 22px 0 18px;
+  color: #fffdf9;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(42px, 5vw, 70px);
+  font-weight: 400;
+  line-height: 1.03;
+}
+
+.login-intro p {
+  max-width: 430px;
+  margin: 0;
+  color: #bdc8c6;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.login-benefits { display: grid; gap: 15px; margin: 38px 0 0; padding: 0; list-style: none; }
+.login-benefits li { display: flex; align-items: center; gap: 11px; color: #f4f1ea; font-size: 14px; font-weight: 600; }
+.login-benefits svg { color: #ef6c4d; }
+
+.login-panel { display: grid; place-items: center; padding: 52px 28px; background: #f7f5f0; }
+.login-card { width: min(100%, 410px); padding: 42px; background: #fffdf9; border: 1px solid #ebe6dd; border-radius: 12px; box-shadow: 0 20px 45px rgba(38, 50, 56, 0.1); }
+.login-card__header h2 { margin: 10px 0 8px; font-size: 34px; letter-spacing: -0.5px; }
+.login-card__header p { margin: 0 0 30px; color: #7a8587; font-size: 14px; }
+.login-form { display: grid; gap: 9px; }
+.login-form label { margin-top: 8px; color: #34434a; font-size: 12px; font-weight: 800; }
+.login-input-wrap { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 14px; color: #9aa3a5; background: #faf8f3; border: 1px solid #e4dfd6; border-radius: 7px; transition: border-color 180ms ease, box-shadow 180ms ease; }
+.login-input-wrap:focus-within { border-color: #ef6c4d; box-shadow: 0 0 0 3px rgba(239, 108, 77, 0.12); }
+.login-input-wrap input { width: 100%; min-width: 0; padding: 2px 0; color: #17252b; background: transparent; border: 0; outline: 0; font: inherit; font-size: 14px; }
+.login-input-wrap input::placeholder { color: #a8afaf; }
+.password-toggle { display: grid; flex: 0 0 auto; padding: 3px; color: #7a8587; background: transparent; border: 0; cursor: pointer; }
+.password-toggle:hover { color: #ef6c4d; }
+.login-submit { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 51px; margin-top: 22px; color: #fff; background: #ef6c4d; border: 0; border-radius: 7px; font: inherit; font-size: 13px; font-weight: 800; letter-spacing: 0.7px; text-transform: uppercase; cursor: pointer; box-shadow: 0 9px 18px rgba(239, 108, 77, 0.24); transition: background 180ms ease, transform 180ms ease; }
+.login-submit:hover { background: #d9573d; transform: translateY(-1px); }
+.login-register { margin: 26px 0 0; color: #7a8587; font-size: 13px; text-align: center; }
+.login-register a { color: #ef6c4d; font-weight: 800; text-decoration: none; }
+.login-register a:hover { text-decoration: underline; }
+
+@media (max-width: 780px) {
+  .login-shell { grid-template-columns: 1fr; }
+  .login-intro { min-height: 430px; padding: 58px 28px; }
+  .login-intro h1 { font-size: clamp(38px, 11vw, 58px); }
+  .login-panel { padding: 34px 20px 56px; }
+}
+
+@media (max-width: 430px) {
+  .login-card { padding: 30px 22px; }
+  .login-intro { min-height: 390px; }
+  .login-benefits { margin-top: 28px; }
+}

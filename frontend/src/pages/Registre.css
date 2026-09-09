@@ -1,0 +1,46 @@
+.register-page { min-height: 100vh; color: #17252b; background: #f7f5f0; }
+.register-shell { display: grid; grid-template-columns: minmax(0, .9fr) minmax(500px, 1fr); min-height: calc(100vh - 82px); }
+.register-intro { position: relative; display: flex; align-items: center; min-height: 690px; overflow: hidden; padding: 70px clamp(32px, 7vw, 105px); background: #ef6c4d; isolation: isolate; }
+.register-intro::before { position: absolute; z-index: -1; width: 600px; height: 600px; right: -250px; top: -160px; border: 1px solid rgba(255, 255, 255, .3); border-radius: 50%; content: ''; }
+.register-intro::after { position: absolute; z-index: -1; width: 360px; height: 360px; right: 15%; bottom: -220px; border: 1px solid rgba(255, 255, 255, .2); border-radius: 50%; content: ''; }
+.register-intro__content { max-width: 470px; }
+.register-kicker, .register-card__eyebrow { color: #ffe2d8; font-size: 11px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; }
+.register-intro h1 { margin: 22px 0 18px; color: #fffdf9; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(42px, 5vw, 68px); font-weight: 400; line-height: 1.04; }
+.register-intro p { max-width: 410px; margin: 0; color: #fff0eb; font-size: 16px; line-height: 1.75; }
+.register-stat { display: flex; align-items: center; gap: 16px; margin-top: 45px; color: #fff; }
+.register-stat strong { color: #17252b; font-family: Georgia, 'Times New Roman', serif; font-size: 42px; font-weight: 400; }
+.register-stat span { padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .5); font-size: 12px; font-weight: 700; line-height: 1.5; }
+.register-panel { display: grid; place-items: center; padding: 45px 30px; background: #f7f5f0; }
+.register-card { width: min(100%, 510px); padding: 38px 42px; background: #fffdf9; border: 1px solid #ebe6dd; border-radius: 12px; box-shadow: 0 20px 45px rgba(38, 50, 56, .1); }
+.register-card__eyebrow { color: #ef6c4d; }
+.register-card__header h2 { margin: 10px 0 7px; font-size: 32px; letter-spacing: -.5px; }
+.register-card__header p { margin: 0 0 23px; color: #7a8587; font-size: 14px; }
+.register-form { display: grid; gap: 7px; }
+.register-form label { margin-top: 7px; color: #34434a; font-size: 12px; font-weight: 800; }
+.register-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.register-input-wrap { display: flex; align-items: center; gap: 9px; min-height: 46px; padding: 0 13px; color: #9aa3a5; background: #faf8f3; border: 1px solid #e4dfd6; border-radius: 7px; transition: border-color 180ms ease, box-shadow 180ms ease; }
+.register-input-wrap:focus-within { border-color: #ef6c4d; box-shadow: 0 0 0 3px rgba(239, 108, 77, .12); }
+.register-input-wrap input { width: 100%; min-width: 0; padding: 2px 0; color: #17252b; background: transparent; border: 0; outline: 0; font: inherit; font-size: 13px; }
+.register-input-wrap input::placeholder { color: #a8afaf; }
+.register-password-toggle { display: grid; flex: 0 0 auto; padding: 3px; color: #7a8587; background: transparent; border: 0; cursor: pointer; }
+.register-password-toggle:hover { color: #ef6c4d; }
+.register-note { display: flex; align-items: center; gap: 7px; margin: 16px 0 0; color: #7a8587; font-size: 11px; }
+.register-note svg { color: #ef6c4d; }
+.register-submit { display: flex; align-items: center; justify-content: center; gap: 10px; min-height: 50px; margin-top: 14px; color: #fff; background: #17252b; border: 0; border-radius: 7px; font: inherit; font-size: 13px; font-weight: 800; letter-spacing: .7px; text-transform: uppercase; cursor: pointer; box-shadow: 0 9px 18px rgba(23, 37, 43, .18); transition: background 180ms ease, transform 180ms ease; }
+.register-submit:hover { background: #ef6c4d; transform: translateY(-1px); }
+.register-login { margin: 22px 0 0; color: #7a8587; font-size: 13px; text-align: center; }
+.register-login a { color: #ef6c4d; font-weight: 800; text-decoration: none; }
+.register-login a:hover { text-decoration: underline; }
+
+@media (max-width: 900px) {
+  .register-shell { grid-template-columns: 1fr; }
+  .register-intro { min-height: 410px; padding: 55px 28px; }
+  .register-intro h1 { font-size: clamp(40px, 10vw, 60px); }
+  .register-panel { padding: 35px 20px 55px; }
+}
+
+@media (max-width: 510px) {
+  .register-card { padding: 30px 22px; }
+  .register-form__row { grid-template-columns: 1fr; gap: 0; }
+  .register-intro { min-height: 380px; }
+}

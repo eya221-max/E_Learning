@@ -1,121 +1,103 @@
-import React from 'react'
+import React, { useState } from "react";
+import {
+  ArrowUpRight,
+  BookOpen,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import "./Footer.css";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+  const [isSubscribed, setIsSubscribed] = useState(false);
+
+  const handleSubscribe = (event) => {
+    event.preventDefault();
+    if (email.trim()) setIsSubscribed(true);
+  };
+
   return (
-    <div>
-  <footer className="footer">
-    <div className="container">
-      {/* Newsletter */}
-      <div className="newsletter">
-        <div className="row">
-          <div className="col">
-            <div className="section_title text-center">
-              <h1>Subscribe to newsletter</h1>
-            </div>
-          </div>
+    <footer className="site-footer">
+      <div className="site-footer__newsletter">
+        <div>
+          <span className="site-footer__eyebrow">Keep learning</span>
+          <h2>Ideas worth knowing, sent your way.</h2>
+          <p>Get occasional course updates and learning inspiration.</p>
         </div>
-        <div className="row">
-          <div className="col text-center">
-            <div className="newsletter_form_container mx-auto">
-              <form action="post">
-                <div className="newsletter_form d-flex flex-md-row flex-column flex-xs-column align-items-center justify-content-center">
-                  <input id="newsletter_email" className="newsletter_email" type="email" placeholder="Email Address" required="required" data-error="Valid email is required." />
-                  <button id="newsletter_submit" type="submit" className="newsletter_submit_btn trans_300" value="Submit">Subscribe</button>
-                </div>
-              </form>
-            </div>
-          </div>
-        </div>
+        {isSubscribed ? (
+          <p className="site-footer__success">Thanks for subscribing.</p>
+        ) : (
+          <form className="site-footer__form" onSubmit={handleSubscribe}>
+            <label className="sr-only" htmlFor="newsletter-email">
+              Email address
+            </label>
+            <Mail size={18} aria-hidden="true" />
+            <input
+              id="newsletter-email"
+              type="email"
+              placeholder="Your email address"
+              value={email}
+              onChange={(event) => setEmail(event.target.value)}
+              required
+            />
+            <button type="submit" aria-label="Subscribe to newsletter">
+              <Send size={17} />
+            </button>
+          </form>
+        )}
       </div>
-      {/* Footer Content */}
-      <div className="footer_content">
-        <div className="row">
-          {/* Footer Column - About */}
-          <div className="col-lg-3 footer_col">
-            {/* Logo */}
-            <div className="logo_container">
-              <div className="logo">
-                <img src="images/logo.png" alt />
-                <span>course</span>
-              </div>
-            </div>
-            <p className="footer_about_text">In aliquam, augue a gravida rutrum, ante nisl fermentum nulla, vitae tempor nisl ligula vel nunc. Proin quis mi malesuada, finibus tortor fermentum, tempor lacus.</p>
-          </div>
-          {/* Footer Column - Menu */}
-          <div className="col-lg-3 footer_col">
-            <div className="footer_column_title">Menu</div>
-            <div className="footer_column_content">
-              <ul>
-                <li className="footer_list_item"><a href="#">Home</a></li>
-                <li className="footer_list_item"><a href="#">About Us</a></li>
-                <li className="footer_list_item"><a href="courses.html">Courses</a></li>
-                <li className="footer_list_item"><a href="news.html">News</a></li>
-                <li className="footer_list_item"><a href="contact.html">Contact</a></li>
-              </ul>
-            </div>
-          </div>
-          {/* Footer Column - Usefull Links */}
-          <div className="col-lg-3 footer_col">
-            <div className="footer_column_title">Usefull Links</div>
-            <div className="footer_column_content">
-              <ul>
-                <li className="footer_list_item"><a href="#">Testimonials</a></li>
-                <li className="footer_list_item"><a href="#">FAQ</a></li>
-                <li className="footer_list_item"><a href="#">Community</a></li>
-                <li className="footer_list_item"><a href="#">Campus Pictures</a></li>
-                <li className="footer_list_item"><a href="#">Tuitions</a></li>
-              </ul>
-            </div>
-          </div>
-          {/* Footer Column - Contact */}
-          <div className="col-lg-3 footer_col">
-            <div className="footer_column_title">Contact</div>
-            <div className="footer_column_content">
-              <ul>
-                <li className="footer_contact_item">
-                  <div className="footer_contact_icon">
-                    <img src="images/placeholder.svg" alt="https://www.flaticon.com/authors/lucy-g" />
-                  </div>
-                  Blvd Libertad, 34 m05200 Arévalo
-                </li>
-                <li className="footer_contact_item">
-                  <div className="footer_contact_icon">
-                    <img src="images/smartphone.svg" alt="https://www.flaticon.com/authors/lucy-g" />
-                  </div>
-                  0034 37483 2445 322
-                </li>
-                <li className="footer_contact_item">
-                  <div className="footer_contact_icon">
-                    <img src="images/envelope.svg" alt="https://www.flaticon.com/authors/lucy-g" />
-                  </div>hello@company.com
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-      {/* Footer Copyright */}
-      <div className="footer_bar d-flex flex-column flex-sm-row align-items-center">
-        <div className="footer_copyright">
-          <span>{/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}
-            Copyright © All rights reserved | This template is made with <i className="fa fa-heart" aria-hidden="true" /> by <a href="https://colorlib.com" target="_blank">Colorlib</a>
-            {/* Link back to Colorlib can't be removed. Template is licensed under CC BY 3.0. */}</span>
-        </div>
-        <div className="footer_social ml-sm-auto">
-          <ul className="menu_social">
-            <li className="menu_social_item"><a href="#"><i className="fab fa-pinterest" /></a></li>
-            <li className="menu_social_item"><a href="#"><i className="fab fa-linkedin-in" /></a></li>
-            <li className="menu_social_item"><a href="#"><i className="fab fa-instagram" /></a></li>
-            <li className="menu_social_item"><a href="#"><i className="fab fa-facebook-f" /></a></li>
-            <li className="menu_social_item"><a href="#"><i className="fab fa-twitter" /></a></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </footer>
-</div>
 
-  )
-}
+      <div className="site-footer__content">
+        <div className="site-footer__brand">
+          <Link className="footer-brand" to="/">
+            <span>
+              <BookOpen size={20} />
+            </span>
+            course<span className="footer-brand__dot">.</span>
+          </Link>
+          <p>
+            A focused learning space for curious people who want to keep moving
+            forward.
+          </p>
+        </div>
 
-export default Footer
+        <div className="footer-column">
+          <h3>Explore</h3>
+          <Link to="/">Home</Link>
+          <Link to="/courses">Courses</Link>
+          <a href="#popular">Popular courses</a>
+        </div>
+        <div className="footer-column">
+          <h3>Account</h3>
+          <Link to="/login">Sign in</Link>
+          <Link to="/registre">Create account</Link>
+          <a href="#about">About us</a>
+        </div>
+        <div className="footer-column footer-contact">
+          <h3>Contact</h3>
+          <a href="mailto:hello@course.com">
+            <Mail size={15} /> hello@course.com
+          </a>
+          <a href="tel:+43456677882457">
+            <Phone size={15} /> +43 4566 7788 2457
+          </a>
+          <span>
+            <MapPin size={15} /> Learning online, worldwide
+          </span>
+        </div>
+      </div>
+
+      <div className="site-footer__bottom">
+        <span>© 2026 Course. All rights reserved.</span>
+        <a href="#top">
+          Back to top <ArrowUpRight size={15} />
+        </a>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

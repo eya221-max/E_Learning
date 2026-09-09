@@ -1,6 +1,8 @@
 import { ApiProperty } from '@nestjs/swagger';
 import {
   IsEmail,
+  IsEnum,
+  isEnum,
   IsNotEmpty,
   IsOptional,
   IsString,
@@ -38,4 +40,8 @@ export class CreateUserDto {
   @IsString()
   @IsOptional()
   photo?: string;
+  
+  @ApiProperty()
+  @IsEnum(['admin', 'student', 'teacher'])
+  role: string;
 }

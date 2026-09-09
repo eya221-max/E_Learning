@@ -16,4 +16,8 @@ export class User {
   numberphone: string;
   @Column({nullable:true})
   photo: string;
+
+  @Column({type:"enum", enum:['admin','student','teacher'], default:'student'}) // par defaut etudiant houwa ili bech yamil inscription
+  role: string;
+
 }

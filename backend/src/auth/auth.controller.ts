@@ -5,6 +5,7 @@ import { UpdateAuthDto } from './dto/update-auth.dto';
 import { CreateUserDto } from 'src/user/dto/create-user.dto';
 import { of } from 'rxjs';
 import { AuthGuard } from '@nestjs/passport';
+import { ApiBearerAuth } from '@nestjs/swagger';
 
 @Controller('auth')
 export class AuthController {
@@ -18,6 +19,7 @@ export class AuthController {
   login(@Body() createauthDto: CreateAuthDto){
     return  this.authService.login(createauthDto)
   }
+  @ApiBearerAuth("accesstoken") // bech nejem ntesty ala swagger
   @UseGuards(AuthGuard("jwt"))// verifier fama token wala
   @Get("/logout")
   logout(@Req() req){ // teb3ath demande 5ater ma3andich body bech yet3aba

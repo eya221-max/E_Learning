@@ -31,11 +31,11 @@ export class MatiereService {
   }
 
   async remove(id: number) {
-    const removeMatiere = await this.MatiereRepository.findBy({id})
+    const removeMatiere = await this.MatiereRepository.findOneBy({id})
      if(!removeMatiere){
       throw new NotFoundException("matiere Notfound");
     }
-     await this.MatiereRepository.delete(removeMatiere);
+     await this.MatiereRepository.delete({id});
      return "matiere deleted successfully "
   }
 }

@@ -10,6 +10,6 @@ export class Matiere {
   @Column()
   description: String;
 
-  @OneToMany(()=>Cours,(cours)=>cours.matiere)
-  cours :Cours;
+  @OneToMany(()=>Cours,(cours)=>cours.matiere,{cascade:true})
+  cours :Cours[];
 }

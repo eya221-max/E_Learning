@@ -9,6 +9,8 @@ import { ToastContainer } from 'react-toastify';
 import Layout from './pages/dashboard/Layout';
 import GestionUtilisateurs from './pages/dashboard/GestionUtilisateurs';
 import GestionMatiere from './pages/dashboard/GestionMatiere';
+import LayoutEnseignant from './pages/Enseignant/LayoutEnseignant';
+import GestionCours from './pages/Enseignant/GestionCours';
 
 function App() {
   return (
@@ -24,6 +26,9 @@ function App() {
           <Route path='utilisateurs' element={<GestionUtilisateurs/>} />
           <Route path='matieres' element={<GestionMatiere/>} />
         </Route> 
+        <Route path='/enseignant' element={<LayoutEnseignant/>}>
+          <Route path='courses' element={<GestionCours/>} />
+        </Route>
       </Routes>
       </BrowserRouter>
     </div>

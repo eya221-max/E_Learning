@@ -13,7 +13,7 @@ description:string ;
 @Column()
 ressource:string;
 
-@ManyToOne(()=>Matiere,(matiere)=>matiere.cours)
+@ManyToOne(()=>Matiere,(matiere)=>matiere.cours,{onDelete:"CASCADE",onUpdate:"CASCADE"}) // bech kif nefsa5 matiere yefsa5 les cours ili 3andha w kif na3ml update yupdate les cours ili 3andha
 @JoinColumn({name:"matiereId"})
 matiere:Matiere;
 
