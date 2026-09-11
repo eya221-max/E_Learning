@@ -11,6 +11,8 @@ import GestionUtilisateurs from './pages/dashboard/GestionUtilisateurs';
 import GestionMatiere from './pages/dashboard/GestionMatiere';
 import LayoutEnseignant from './pages/Enseignant/LayoutEnseignant';
 import GestionCours from './pages/Enseignant/GestionCours';
+import GestionListeEtudiants from './pages/Enseignant/GestionListeEtudiants';
+import Resetpassword from './pages/Resetpassword';
 
 function App() {
   return (
@@ -28,7 +30,9 @@ function App() {
         </Route> 
         <Route path='/enseignant' element={<LayoutEnseignant/>}>
           <Route path='courses' element={<GestionCours/>} />
+          <Route path='etudiants' element={<GestionListeEtudiants/>} />
         </Route>
+        <Route path='/resetpassword' element={< Resetpassword/>}/>
       </Routes>
       </BrowserRouter>
     </div>

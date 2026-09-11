@@ -10,13 +10,13 @@ const SideBarEnseignant = () => {
         <li className="sidbar-item">
           <Link to="/enseignant/courses">
             <Users size={20} />
-            <span> Courses</span>
+            <span> Cours</span>
           </Link>
         </li>
         <li className="sidbar-item">
-          <Link to="">
+          <Link to="/enseignant/etudiants">
             <BookOpen size={20} />
-            <span>Liste des etudiants</span>
+            <span>Liste des étudiants</span>
           </Link>
         </li>
       </ul>

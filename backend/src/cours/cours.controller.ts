@@ -64,10 +64,42 @@ export class CoursController {
   findByid(@Param('id') id: number) {
     return this.coursService.findByid(id);
   }
-  @Patch('/Update/:id')
-  update(@Body() updateCoursDto: UpdateCoursDto, @Param('id') id: number) {
-    return this.coursService.Update(id, updateCoursDto);
-  }
+
+   //Configuration of swagger for file upload
+  @ApiBody({
+    schema: {
+      type: 'object',
+      properties: {
+        title: { type: 'string' },
+        ressource: { type: 'string', format: 'binary' },
+        description: { type: 'string' },
+        matiere:{type:'number'},
+      },
+    },
+  })
+  @ApiConsumes('multipart/form-data') //file config / or image config
+  @UseInterceptors(
+    FileInterceptor('ressource', {
+      storage: diskStorage({
+        destination: './uploads',
+        filename: (_req, file, callback) => {
+          const uniqueSuffix =
+            Date.now() + '-' + Math.round(Math.random() * 1e9);
+          const ext = extname(file.originalname);
+          callback(null, `${uniqueSuffix}${ext}`);
+        },
+      }),
+    }),
+  )
+ @Patch('/Update/:id') update( @Body() updateCoursDto: UpdateCoursDto, @Param('id') id: number, @UploadedFile() file: Express.Multer.File, ) 
+ { 
+  console.log('ID :', id); 
+  console.log('DTO :', updateCoursDto);
+   console.log('FILE :', file); 
+  if (file) {
+     updateCoursDto.ressource = file.filename; }
+  return this.coursService.Update(+id, updateCoursDto); 
+}
   @Delete('/delete/:id')
   remove(@Param('id') id: number) {
     return this.coursService.remove(id);

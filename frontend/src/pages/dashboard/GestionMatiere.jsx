@@ -1,5 +1,5 @@
-import React, { useEffect, useState } from "react";
-import { Plus, Eye, Edit, Trash2, BookMarked, X } from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { Plus, Eye, Edit, Trash2, BookMarked, X, Search } from "lucide-react";
 import "../../components/table.css";
 import axios from "axios";
 import { toast, ToastContainer } from "react-toastify";
@@ -10,14 +10,14 @@ import { updateaction } from "../../Redux/actions/matiereaction";
 import { useDispatch, useSelector } from "react-redux";
 
 const GestionMatiere = () => {
-/*   const [ListeMatiere, SetListeMatiere] = useState([]);*/   
-const ListeMatiere=useSelector(state=>state.matiere.ListeMatiere) // tjibli les données mil base
-  console.log(ListeMatiere)
-  const dispatch=useDispatch()
+  /*   const [ListeMatiere, SetListeMatiere] = useState([]);*/
+  const ListeMatiere = useSelector((state) => state.matiere.ListeMatiere) || []; // tjibli les données mil base
+  console.log(ListeMatiere);
+  const dispatch = useDispatch();
 
   const GetAllMatiere = async () => {
     try {
-      await dispatch(getaction())
+      await dispatch(getaction());
     } catch (error) {
       console.error("matiere not found");
     }
@@ -28,7 +28,7 @@ const ListeMatiere=useSelector(state=>state.matiere.ListeMatiere) // tjibli les 
     },
     [], // afficher une seule fois la liste des matieres
   );
-
+  const [search, setSearch] = useState("");
   const [openaddmodal, setopenaddmodal] = useState(false);
   const [opendeletemodal, setopendeletemodal] = useState(false);
   const [openeditmodal, setopeneditmodal] = useState(false);
@@ -38,16 +38,14 @@ const ListeMatiere=useSelector(state=>state.matiere.ListeMatiere) // tjibli les 
   const [name, setname] = useState("");
   const [description, setdescription] = useState("");
 
-
-
   const handleaddmatiere = async (event) => {
     try {
       event.preventDefault();
       console.log("la valeur saisie est", { name, description });
-     await dispatch(addaction({ name, description }));
+      await dispatch(addaction({ name, description }));
       console.log("matiere added successfully");
       toast.success("Matière ajoutée avec succès");
-      await dispatch(getaction())//tjibli  lista mta3 matiere
+      await dispatch(getaction()); //tjibli  lista mta3 matiere
       setopenaddmodal(false);
     } catch (error) {
       console.error("Failed to add matiere");
@@ -58,22 +56,21 @@ const ListeMatiere=useSelector(state=>state.matiere.ListeMatiere) // tjibli les 
       await dispatch(deleteaction(selectedmatiere));
       toast.success("Matière supprimée avec succès");
       setopendeletemodal(false);
-      await dispatch(getaction())//tjibli  lista mta3 matiere
-
+      await dispatch(getaction()); //tjibli  lista mta3 matiere
     } catch (error) {
       console.error("Failed to delete matiere");
     }
   };
-   const handleeditmatiere=async()=>{
+  const handleeditmatiere = async () => {
     try {
-      await dispatch(updateaction({selectedmatiere,name,description}))
-      toast.success("Matiere modifié avec succès");                       
-      setopeneditmodal(false)
-      await dispatch(getaction())//tjibli  lista mta3 matiere
+      await dispatch(updateaction({ selectedmatiere, name, description }));
+      toast.success("Matiere modifié avec succès");
+      setopeneditmodal(false);
+      await dispatch(getaction()); //tjibli  lista mta3 matiere
     } catch (error) {
-      console.error("failed to edit")
+      console.error("failed to edit");
     }
-   }
+  };
   const handleopendeletemodal = (id) => {
     setselectedmatiere(id);
     setopendeletemodal(true);
@@ -82,6 +79,16 @@ const ListeMatiere=useSelector(state=>state.matiere.ListeMatiere) // tjibli les 
     setselectedmatiere(id);
     setopeneditmodal(true);
   };
+  const filteredMatiere = useMemo(
+    () =>
+      ListeMatiere.filter((matiere) => {
+        const matchesSearch = `${matiere.name}`
+          .toLowerCase()
+          .includes(search.toLowerCase()); // t9arinli haseb ili ena amilt alih recherche wili mawjoud fi tableau
+        return matchesSearch;
+      }),
+    [ListeMatiere, search],
+  );
   return (
     <div>
       <div className="table-header">
@@ -97,6 +104,25 @@ const ListeMatiere=useSelector(state=>state.matiere.ListeMatiere) // tjibli les 
         </button>
       </div>
 
+      <section className="courses-panel">
+        <div>
+          <h3>Vos Matieres</h3>
+          <p>{filteredMatiere.length} matieres affiches</p>
+        </div>
+        <div className="courses-filters">
+          <label className="matiere-search-field">
+            <Search size={17} aria-hidden="true" />
+            <input
+              type="search"
+              aria-label="Rechercher une matière"
+              value={search}
+              onChange={(event) => setSearch(event.target.value)}
+              placeholder="Rechercher une matière..."
+            />
+          </label>
+        </div>
+      </section>
+
       {ListeMatiere.length > 0 ? (
         <div className="table-container">
           <table className="table">
@@ -108,11 +134,11 @@ const ListeMatiere=useSelector(state=>state.matiere.ListeMatiere) // tjibli les 
               </tr>
             </thead>
             <tbody>
-              {ListeMatiere.map((matiere) => (
+              {filteredMatiere.map((matiere) => (
                 <tr key={matiere.id}>
-                  <td>{matiere.name}</td>
-                  <td>{matiere.description}</td>
-                  <td>
+                  <td data-label="Nom">{matiere.name}</td>
+                  <td data-label="Description">{matiere.description}</td>
+                  <td data-label="Actions">
                     <div className="table-actions">
                       <button
                         className="btn-table-action btn-table-view"
@@ -361,13 +387,18 @@ const ListeMatiere=useSelector(state=>state.matiere.ListeMatiere) // tjibli les 
                 />
               </div>
               <div className="modal-actions">
-                <button className="btn-modal-cancel"
+                <button
+                  className="btn-modal-cancel"
                   type="button"
                   onClick={() => setopeneditmodal(false)}
-                > Annuler</button>
+                >
+                  {" "}
+                  Annuler
+                </button>
                 <button
                   className="btn-modal-submit btn-modal-edit"
-                  type="button" onClick={handleeditmatiere}
+                  type="button"
+                  onClick={handleeditmatiere}
                 >
                   <Edit size={18} /> Enregistrer les modifications
                 </button>

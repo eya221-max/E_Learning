@@ -33,7 +33,7 @@ const Registre = () => {
       await dispatch(
         registeraction({ email, password, fullname, adresse, numberphone }),
       );
-      toast.success("Registration successful");
+      toast.success("Inscription réussie");
       navigate("/login");
     } catch (error) {
       console.error("Failed to connect", error);
@@ -45,18 +45,20 @@ const Registre = () => {
       <main className="register-shell">
         <section className="register-intro">
           <div className="register-intro__content">
-            <span className="register-kicker">Start your next chapter</span>
-            <h1>Build your skills, one course at a time.</h1>
+            <span className="register-kicker">
+              Commencez un nouveau chapitre
+            </span>
+            <h1>Développez vos compétences, cours après cours.</h1>
             <p>
-              Create your free account and join a focused space for learning,
-              progress and new opportunities.
+              Créez votre compte gratuitement et rejoignez un espace dédié à
+              l’apprentissage, aux progrès et aux nouvelles opportunités.
             </p>
             <div className="register-stat">
               <strong>01</strong>
               <span>
-                Simple registration
+                Inscription simple
                 <br />
-                Ready to learn in minutes
+                Prêt à apprendre en quelques minutes
               </span>
             </div>
           </div>
@@ -66,19 +68,21 @@ const Registre = () => {
         <section className="register-panel">
           <div className="register-card">
             <div className="register-card__header">
-              <span className="register-card__eyebrow">Join the community</span>
-              <h2>Create account</h2>
-              <p>Fill in your details to get started.</p>
+              <span className="register-card__eyebrow">
+                Rejoignez la communauté
+              </span>
+              <h2>Créer un compte</h2>
+              <p>Renseignez vos informations pour commencer.</p>
             </div>
 
             <form className="register-form" onSubmit={handleregistre}>
-              <label htmlFor="register-name">Full name</label>
+              <label htmlFor="register-name">Nom complet</label>
               <div className="register-input-wrap">
                 <UserRound size={17} aria-hidden="true" />
                 <input
                   id="register-name"
                   type="text"
-                  placeholder="Your full name"
+                  placeholder="Votre nom complet"
                   value={fullname}
                   onChange={(e) => setfullname(e.target.value)}
                   required
@@ -86,13 +90,13 @@ const Registre = () => {
                 />
               </div>
 
-              <label htmlFor="register-email">Email address</label>
+              <label htmlFor="register-email">Adresse e-mail</label>
               <div className="register-input-wrap">
                 <Mail size={17} aria-hidden="true" />
                 <input
                   id="register-email"
                   type="email"
-                  placeholder="you@example.com"
+                  placeholder="vous@exemple.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -102,13 +106,13 @@ const Registre = () => {
 
               <div className="register-form__row">
                 <div>
-                  <label htmlFor="register-address">Address</label>
+                  <label htmlFor="register-address">Adresse</label>
                   <div className="register-input-wrap">
                     <MapPin size={17} aria-hidden="true" />
                     <input
                       id="register-address"
                       type="text"
-                      placeholder="Your address"
+                      placeholder="Votre adresse"
                       value={adresse}
                       onChange={(e) => setadresse(e.target.value)}
                       required
@@ -117,7 +121,7 @@ const Registre = () => {
                   </div>
                 </div>
                 <div>
-                  <label htmlFor="register-phone">Phone</label>
+                  <label htmlFor="register-phone">Téléphone</label>
                   <div className="register-input-wrap">
                     <Phone size={17} aria-hidden="true" />
                     <input
@@ -133,13 +137,13 @@ const Registre = () => {
                 </div>
               </div>
 
-              <label htmlFor="register-password">Password</label>
+              <label htmlFor="register-password">Mot de passe</label>
               <div className="register-input-wrap">
                 <LockKeyhole size={17} aria-hidden="true" />
                 <input
                   id="register-password"
                   type={showPassword ? "text" : "password"}
-                  placeholder="Create a password"
+                  placeholder="Créez un mot de passe"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -150,22 +154,26 @@ const Registre = () => {
                   className="register-password-toggle"
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={
+                    showPassword
+                      ? "Masquer le mot de passe"
+                      : "Afficher le mot de passe"
+                  }
                 >
                   {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
                 </button>
               </div>
 
               <p className="register-note">
-                <CheckCircle2 size={16} /> Your information stays private.
+                <CheckCircle2 size={16} /> Vos informations restent privées.
               </p>
               <button className="register-submit" type="submit">
-                Create account <ArrowRight size={18} />
+                Créer mon compte <ArrowRight size={18} />
               </button>
             </form>
 
             <p className="register-login">
-              Already have an account? <Link to="/login">Sign in</Link>
+              Vous avez déjà un compte ? <Link to="/login">Se connecter</Link>
             </p>
           </div>
         </section>

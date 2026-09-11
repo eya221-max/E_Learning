@@ -43,4 +43,7 @@ export class UserService {
     return await this.userRepository.findOneBy({email})
 
   }
+  async save(user:User){
+    return await this.userRepository.save(user)
+  }
 }

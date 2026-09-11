@@ -44,16 +44,29 @@ export const deletecours= createAsyncThunk(
     )
  export const updatecours= createAsyncThunk(
         "cours/update",
-            async({selectedcours,title,description,ressource,matiere},{rejectWithValue})=>{
+            async({selectedcours,formData},{rejectWithValue})=>{
                 try {
              const accesstoken = localStorage.getItem("accesstoken");
-      const response=await axios.patch(`http://localhost:3001/cours/Update/${selectedcours}`
-            ,{title,description,ressource,matiere} 
+      const response=await axios.patch(`http://localhost:3001/cours/Update/${selectedcours}`,formData
             ,{headers:{Authorization:`Bearer ${accesstoken}`}})
             return response.data
                  }
                     catch (error) {
                         return rejectWithValue(error.response?.data?.message || "Erreur lors de la modification du cours")
+                    }
+                }
+            )
+ export const findbycours=createAsyncThunk(
+        "cours/findbycours",
+            async({selectedcours},{rejectWithValue})=>{
+                try {
+                    const accesstoken = localStorage.getItem("accesstoken");
+              const response=await axios.get(`http://localhost:3001/cours/FindByid/${selectedcours}`
+               ,{headers:{Authorization:`Bearer ${accesstoken}`}})
+            return response.data
+                 }
+                    catch (error) {
+                        return rejectWithValue(error.response?.data?.message)
                     }
                 }
             )

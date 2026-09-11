@@ -27,7 +27,7 @@ const NavBar = () => {
   const handlelogout = async () => {
     try {
       await dispatch(logoutaction());
-      toast.success("Logout successfully");
+      toast.success("Déconnexion réussie");
       closeMenu();
     } catch (error) {
       console.error("failed to connect", error);
@@ -41,14 +41,12 @@ const NavBar = () => {
           className="brand"
           to="/"
           onClick={closeMenu}
-          aria-label="Course, home"
+          aria-label="Course, accueil"
         >
           <span className="brand__mark">
             <BookOpen size={22} strokeWidth={2.5} />
           </span>
-          <span className="brand__name">
-            course
-          </span>
+          <span className="brand__name">course</span>
         </Link>
 
         <button
@@ -56,7 +54,9 @@ const NavBar = () => {
           type="button"
           aria-expanded={isMenuOpen}
           aria-controls="main-navigation"
-          aria-label={isMenuOpen ? "Close navigation" : "Open navigation"}
+          aria-label={
+            isMenuOpen ? "Fermer la navigation" : "Ouvrir la navigation"
+          }
           onClick={() => setIsMenuOpen((open) => !open)}
         >
           {isMenuOpen ? <X size={23} /> : <Menu size={23} />}
@@ -72,17 +72,14 @@ const NavBar = () => {
               to="/"
               onClick={closeMenu}
             >
-              Home
+              Accueil
             </Link>
-            <a href="#about" onClick={closeMenu}>
-              About us
-            </a>
             <Link
               className={isActive("/courses") ? "is-active" : ""}
               to="/courses"
               onClick={closeMenu}
             >
-              Courses
+              Cours
             </Link>
             {connecteduser ? (
               <button
@@ -90,7 +87,7 @@ const NavBar = () => {
                 type="button"
                 onClick={handlelogout}
               >
-                <LogOut size={16} /> Logout
+                <LogOut size={16} /> Déconnexion
               </button>
             ) : (
               <>
@@ -99,14 +96,14 @@ const NavBar = () => {
                   to="/login"
                   onClick={closeMenu}
                 >
-                  <LogIn size={16} /> Login
+                  <LogIn size={16} /> Connexion
                 </Link>
                 <Link
                   className="nav-action nav-action--register"
                   to="/registre"
                   onClick={closeMenu}
                 >
-                  <UserPlus size={16} /> Register
+                  <UserPlus size={16} /> Inscription
                 </Link>
               </>
             )}
@@ -118,7 +115,7 @@ const NavBar = () => {
             <Phone size={17} />
           </span>
           <span>
-            <small>Need help?</small>+43 4566 7788 2457
+            <small>Besoin d’aide ?</small>+43 4566 7788 2457
           </span>
         </a>
       </div>

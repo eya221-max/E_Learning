@@ -23,27 +23,27 @@ const Footer = () => {
     <footer className="site-footer">
       <div className="site-footer__newsletter">
         <div>
-          <span className="site-footer__eyebrow">Keep learning</span>
-          <h2>Ideas worth knowing, sent your way.</h2>
-          <p>Get occasional course updates and learning inspiration.</p>
+          <span className="site-footer__eyebrow">Continuez à apprendre</span>
+          <h2>Des idées utiles, directement chez vous.</h2>
+          <p>Recevez nos actualités et nos inspirations pédagogiques.</p>
         </div>
         {isSubscribed ? (
-          <p className="site-footer__success">Thanks for subscribing.</p>
+          <p className="site-footer__success">Merci pour votre inscription.</p>
         ) : (
           <form className="site-footer__form" onSubmit={handleSubscribe}>
             <label className="sr-only" htmlFor="newsletter-email">
-              Email address
+              Adresse e-mail
             </label>
             <Mail size={18} aria-hidden="true" />
             <input
               id="newsletter-email"
               type="email"
-              placeholder="Your email address"
+              placeholder="Votre adresse e-mail"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               required
             />
-            <button type="submit" aria-label="Subscribe to newsletter">
+            <button type="submit" aria-label="S’inscrire à la newsletter">
               <Send size={17} />
             </button>
           </form>
@@ -59,22 +59,22 @@ const Footer = () => {
             course<span className="footer-brand__dot">.</span>
           </Link>
           <p>
-            A focused learning space for curious people who want to keep moving
-            forward.
+            Un espace d’apprentissage conçu pour progresser, développer vos
+            compétences et avancer à votre rythme.
           </p>
         </div>
 
         <div className="footer-column">
-          <h3>Explore</h3>
-          <Link to="/">Home</Link>
-          <Link to="/courses">Courses</Link>
-          <a href="#popular">Popular courses</a>
+          <h3>Explorer</h3>
+          <Link to="/">Accueil</Link>
+          <Link to="/courses">Cours</Link>
+          <a href="#popular">Cours populaires</a>
         </div>
         <div className="footer-column">
-          <h3>Account</h3>
-          <Link to="/login">Sign in</Link>
-          <Link to="/registre">Create account</Link>
-          <a href="#about">About us</a>
+          <h3>Compte</h3>
+          <Link to="/login">Se connecter</Link>
+          <Link to="/registre">Créer un compte</Link>
+          <a href="#about">À propos</a>
         </div>
         <div className="footer-column footer-contact">
           <h3>Contact</h3>
@@ -85,15 +85,15 @@ const Footer = () => {
             <Phone size={15} /> +43 4566 7788 2457
           </a>
           <span>
-            <MapPin size={15} /> Learning online, worldwide
+            <MapPin size={15} /> Apprenez en ligne, partout dans le monde
           </span>
         </div>
       </div>
 
       <div className="site-footer__bottom">
-        <span>© 2026 Course. All rights reserved.</span>
+        <span>© 2026 Course. Tous droits réservés.</span>
         <a href="#top">
-          Back to top <ArrowUpRight size={15} />
+          Retour en haut <ArrowUpRight size={15} />
         </a>
       </div>
     </footer>

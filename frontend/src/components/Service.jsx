@@ -17,44 +17,44 @@ const Service = () => {
     {
       icon: BookOpen,
       number: "01",
-      title: "Learn on demand",
-      text: "Short, focused courses designed to fit around your real schedule.",
-      label: "Flexible learning",
+      title: "Apprenez à la demande",
+      text: "Des cours courts et ciblés, adaptés à votre emploi du temps.",
+      label: "Apprentissage flexible",
     },
     {
       icon: BrainCircuit,
       number: "02",
-      title: "Build real skills",
-      text: "Practice with useful lessons that turn knowledge into confidence.",
-      label: "Practical progress",
+      title: "Développez vos compétences",
+      text: "Des leçons utiles pour transformer vos connaissances en assurance.",
+      label: "Progrès concret",
     },
     {
       icon: Users,
       number: "03",
-      title: "Learn together",
-      text: "Get guidance from experienced teachers and a curious community.",
-      label: "Human support",
+      title: "Apprenez ensemble",
+      text: "Profitez des conseils d’enseignants expérimentés et d’une communauté engagée.",
+      label: "Accompagnement humain",
     },
     {
       icon: Library,
       number: "04",
-      title: "One learning library",
-      text: "Keep your next idea, course and resource in one focused place.",
-      label: "Always expanding",
+      title: "Une bibliothèque unique",
+      text: "Retrouvez vos idées, cours et ressources dans un seul espace.",
+      label: "Toujours enrichie",
     },
     {
       icon: BarChart3,
       number: "05",
-      title: "See your progress",
-      text: "Stay motivated with a clear view of the skills you are developing.",
-      label: "Visible momentum",
+      title: "Suivez vos progrès",
+      text: "Restez motivé grâce à une vision claire des compétences acquises.",
+      label: "Progression visible",
     },
     {
       icon: GraduationCap,
       number: "06",
-      title: "Move forward",
-      text: "Turn consistent learning into opportunities for your next chapter.",
-      label: "Long-term growth",
+      title: "Allez plus loin",
+      text: "Transformez vos efforts réguliers en opportunités pour la suite.",
+      label: "Évolution durable",
     },
   ];
 
@@ -67,16 +67,16 @@ const Service = () => {
             ecosystem
           </span>
           <h2>
-            Everything you need to make learning <em>stick.</em>
+            Tout ce qu’il vous faut pour apprendre <em>durablement.</em>
           </h2>
         </div>
         <div className="learning-services__aside">
           <p>
-            More than a catalogue of courses. A thoughtful system built to help
-            you start, stay consistent and see where you are going.
+            Plus qu’un catalogue de cours : un espace pensé pour commencer,
+            rester constant et voir vos progrès.
           </p>
           <Link to="/courses">
-            Explore the experience <ArrowRight size={17} />
+            Découvrir l’expérience <ArrowRight size={17} />
           </Link>
         </div>
       </div>
@@ -84,15 +84,15 @@ const Service = () => {
       <div className="learning-services__stats">
         <div>
           <strong>24/7</strong>
-          <span>Learn when it works for you</span>
+          <span>Apprenez quand cela vous convient</span>
         </div>
         <div>
           <strong>06</strong>
-          <span>Ways to grow your skills</span>
+          <span>Façons de développer vos compétences</span>
         </div>
         <div>
           <strong>100%</strong>
-          <span>Focused on your progress</span>
+          <span>Entièrement consacré à vos progrès</span>
         </div>
       </div>
 
@@ -123,11 +123,11 @@ const Service = () => {
           <GraduationCap size={22} />
         </span>
         <div>
-          <strong>Your next breakthrough starts with one lesson.</strong>
-          <span>Make today the day you begin.</span>
+          <strong>Votre prochaine réussite commence par une leçon.</strong>
+          <span>Commencez dès aujourd’hui.</span>
         </div>
         <Link to="/registre">
-          Create your account <ArrowRight size={17} />
+          Créer votre compte <ArrowRight size={17} />
         </Link>
       </div>
     </section>

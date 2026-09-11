@@ -1,6 +1,17 @@
 import { createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
+export const getusers = createAsyncThunk(
+  "user/getAll",
+  async (_, { rejectWithValue }) => {
+    try {
+      const response = await axios.get("http://localhost:3001/user");
+      return response.data;
+    } catch (error) {
+      return rejectWithValue(error.response?.data?.message || "Impossible de charger les utilisateurs");
+    }
+  },
+);
 
 export const registeraction = createAsyncThunk(
     "user/register" , 
@@ -45,6 +56,32 @@ export const logoutaction = createAsyncThunk(
     }
 }
 )
+export const forgetpassword= createAsyncThunk(
+    "user/forgetpassword",
+    async(email,{rejectwithvalue})=>{
+    try {
+      const response=await axios.post("http://localhost:3001/auth/forgetpassword",email)
+      return response.data
+    }
+    catch (error) {
+            return rejectwithvalue(error.response.data.message)
+
+    }
+  })
+
+  export const resetpassword= createAsyncThunk(
+    "user/resetpassword",
+    async({email,password},{rejectwithvalue})=>{
+    try {
+      const response=await axios.post("http://localhost:3001/auth/resetpassword",{email,password})
+      return response.data
+    }
+    catch (error) {
+            return rejectwithvalue(error.response.data.message)
+
+    }
+  })
+    
 
 
   

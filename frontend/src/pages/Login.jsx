@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import NavBar from "../components/NavBar";
-import { loginaction } from "../Redux/actions/useraction";
+import { forgetpassword, loginaction } from "../Redux/actions/useraction";
 import { useDispatch } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
@@ -24,24 +24,30 @@ const Login = () => {
   const handlelogin = async (event) => {
     try {
       event.preventDefault();
-      const result=await dispatch(loginaction({ email, password }));
+      const result = await dispatch(loginaction({ email, password }));
       console.log(result);
       const role = result.payload.findEmail.role;
-      if(role==="admin"){ // zouzz yamlou comparaisson hethi tcompariy valeur w type lo5ra == tcompariy valeur
+      if (role === "admin") {
+        // zouzz yamlou comparaisson hethi tcompariy valeur w type lo5ra == tcompariy valeur
         navigate("/dashboard/matieres");
-      }else
-        if(role==="teacher")
-      {
+      } else if (role === "teacher") {
         navigate("/enseignant/courses");
-      }else 
-        if(role==="student")
-      {
+      } else if (role === "student") {
         navigate("/");
       }
-    
-      toast.success("Login successfully");
+
+      toast.success("Connexion réussie");
     } catch (error) {
       console.error("failed to connect", error);
+    }
+  };
+  const handleforgetpassword = async (e) => {
+    try {
+      e.preventDefault();
+      await dispatch(forgetpassword({ email }));
+      toast.success("E-mail envoyé avec succès");
+    } catch (error) {
+      console.error("failed to sent email", error);
     }
   };
   return (
@@ -51,22 +57,22 @@ const Login = () => {
         <section className="login-intro">
           <div className="login-intro__content">
             <span className="login-kicker">
-              <BookOpen size={16} /> Learn at your pace
+              <BookOpen size={16} /> Apprenez à votre rythme
             </span>
-            <h1>Welcome back to your learning space.</h1>
+            <h1>Bienvenue dans votre espace d’apprentissage.</h1>
             <p>
-              Pick up where you left off and keep building the skills that move
-              you forward.
+              Reprenez votre parcours et continuez à développer les compétences
+              qui vous font avancer.
             </p>
             <ul className="login-benefits">
               <li>
-                <CheckCircle2 size={18} /> Continue your courses
+                <CheckCircle2 size={18} /> Reprendre vos cours
               </li>
               <li>
-                <CheckCircle2 size={18} /> Track your progress
+                <CheckCircle2 size={18} /> Suivre vos progrès
               </li>
               <li>
-                <CheckCircle2 size={18} /> Learn from anywhere
+                <CheckCircle2 size={18} /> Apprendre partout
               </li>
             </ul>
           </div>
@@ -76,19 +82,19 @@ const Login = () => {
         <section className="login-panel">
           <div className="login-card">
             <div className="login-card__header">
-              <span className="login-card__eyebrow">Your account</span>
-              <h2>Sign in</h2>
-              <p>Enter your details to access your dashboard.</p>
+              <span className="login-card__eyebrow">Votre compte</span>
+              <h2>Connexion</h2>
+              <p>Saisissez vos informations pour accéder à votre espace.</p>
             </div>
 
             <form className="login-form" onSubmit={handlelogin}>
-              <label htmlFor="login-email">Email address</label>
+              <label htmlFor="login-email">Adresse e-mail</label>
               <div className="login-input-wrap">
                 <Mail size={18} aria-hidden="true" />
                 <input
                   id="login-email"
                   type="email"
-                  placeholder="you@example.com"
+                  placeholder="vous@exemple.com"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   required
@@ -96,13 +102,13 @@ const Login = () => {
                 />
               </div>
 
-              <label htmlFor="login-password">Password</label>
+              <label htmlFor="login-password">Mot de passe</label>
               <div className="login-input-wrap">
                 <LockKeyhole size={18} aria-hidden="true" />
                 <input
                   id="login-password"
                   type={showPassword ? "text" : "password"}
-                  placeholder="Enter your password"
+                  placeholder="Saisissez votre mot de passe"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   required
@@ -112,19 +118,27 @@ const Login = () => {
                   className="password-toggle"
                   type="button"
                   onClick={() => setShowPassword((visible) => !visible)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  aria-label={
+                    showPassword
+                      ? "Masquer le mot de passe"
+                      : "Afficher le mot de passe"
+                  }
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
               </div>
 
               <button className="login-submit" type="submit">
-                Sign in <ArrowRight size={18} />
+                Se connecter <ArrowRight size={18} />
               </button>
+              <p className="login-register" onClick={handleforgetpassword}>
+                Mot de passe oublié
+              </p>
             </form>
 
             <p className="login-register">
-              New here? <Link to="/registre">Create an account</Link>
+              Nouveau sur la plateforme ?{" "}
+              <Link to="/registre">Créer un compte</Link>
             </p>
           </div>
         </section>

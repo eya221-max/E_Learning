@@ -1,5 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit"
-import { addcours, deletecours, getcours, updatecours } from "../actions/coursaction"
+import { addcours, deletecours, findbycours, getcours, updatecours } from "../actions/coursaction"
 
 const initialState={
     error:null,
@@ -71,6 +71,23 @@ const coursslice=createSlice({
             state.error=null
             })
             .addCase(updatecours.rejected,(state,{payload})=>  // laction rejecte (error)
+            {
+            state.isfetching=false  
+            state.error=payload
+            })
+
+
+            .addCase(findbycours.pending,(state)=> // hethi l action en cours
+            {
+            state.isfetching=true  // 93id yelawej chnou bech neb3thou lel base 
+            state.error=null 
+            })
+            .addCase(findbycours.fulfilled,(state,{payload})=>   // laction succes
+            {
+            state.isfetching=false
+            state.error=null
+            })
+            .addCase(findbycours.rejected,(state,{payload})=>  // laction rejecte (error)
             {
             state.isfetching=false  
             state.error=payload

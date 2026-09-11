@@ -19,11 +19,21 @@ export class AuthController {
   login(@Body() createauthDto: CreateAuthDto){
     return  this.authService.login(createauthDto)
   }
-  @ApiBearerAuth("accesstoken") // bech nejem ntesty ala swagger
+  @ApiBearerAuth("accesstoken") // bech nejem ntesty ala swagger est ce que utilisateur connecté ou non
   @UseGuards(AuthGuard("jwt"))// verifier fama token wala
   @Get("/logout")
   logout(@Req() req){ // teb3ath demande 5ater ma3andich body bech yet3aba
     const user=req.user  
     return this.authService.logout(user.userId)
   }
+  
+  @Post("/forgetpassword")
+  forgetpassword(@Body() createauthDto: CreateAuthDto){
+    return this.authService.forgetpassword(createauthDto.email)
+  }
+  @Post("/resetpassword")
+  resetpassword(@Body() createauthDto: CreateAuthDto){
+    return this.authService.Resetpassword(createauthDto.email,createauthDto.password)
+  }
+  
 }
